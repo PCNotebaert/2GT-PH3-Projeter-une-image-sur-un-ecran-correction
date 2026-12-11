@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correction TP9 – Projeter une image sur un écran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0d1a22);--card:light-dark(#fff,#13252f);--ink:light-dark(#14232c,#e6eef2);--mute:light-dark(#4d6270,#9fb4c0);--line:light-dark(#d5dfe5,#27414f);--blue:#0e4d64;--blue2:light-dark(#0e4d64,#5cc0e0);--red:light-dark(#c0392b,#ff7a6b);--redbg:light-dark(#fdecea,#3a1d1a);--org:light-dark(#b35c00,#ffb15c);--orgbg:light-dark(#fff4e5,#3a2a14);--blbg:light-dark(#e8f3f8,#16303c);--grn:light-dark(#1e7d46,#5fd394);--grnbg:light-dark(#e7f6ed,#173326);--gry:light-dark(#eef1f3,#1b2c35);--sun:#f2a541;--moon:light-dark(#8a949b,#a9b3ba)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{background:var(--blue);color:#fff}
+.hero h1{font-size:clamp(30px,5vw,48px)}
+.hero p{max-width:66ch;color:#d6ecf4;margin:.8em 0 0}
+.hero .kick{font-weight:600;color:#9fe0f5;margin:0 0 .6em}
+.reflex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:28px}
+.reflex div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:14px 16px}
+.reflex b{display:block;font-family:Lexend;font-weight:500;font-size:17px;margin-bottom:4px;color:#fff}
+.reflex span{color:#cfe6ee;font-size:15px}
+nav.qn{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.qn .in{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1000px;margin:0 auto;overflow-x:auto}
+nav.qn a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);min-height:40px;display:flex;align-items:center;gap:6px}
+nav.qn a.ok{background:var(--grnbg);border-color:var(--grn);color:var(--grn)}
+@media(max-width:900px){nav.qn{position:static}}
+main{padding-bottom:40px}
+.exh{max-width:900px;margin:40px auto 0;padding:0 max(5vw,16px)}
+.exh h2{font-size:clamp(24px,3.4vw,32px);color:var(--blue2)}
+.exh p{color:var(--mute);margin:.4em 0 0}
+.q{max-width:900px;margin:22px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.q>h3{font-size:clamp(20px,2.6vw,24px);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.q>h3 .n{font-size:15px;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px;flex:none}
+.q .enonce{background:var(--gry);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:16px}
+.data{background:var(--gry);border-radius:10px;padding:12px 18px;margin:14px 0}
+.data ul{margin:6px 0 0;padding-left:1.2em}.data li{margin:3px 0}
+.step{border-left:3px solid var(--line);padding:2px 0 2px 18px;margin:22px 0}
+.step>h4{margin:0 0 6px;font:600 17px Lexend,sans-serif;color:var(--blue2)}
+.step.done{border-left-color:var(--grn)}
+.call{border-radius:10px;padding:12px 16px;margin:14px 0;border:1px solid}
+.call>b:first-child{display:block;font-family:Lexend;font-weight:500;margin-bottom:2px}
+.ob{background:var(--redbg);border-color:var(--red)}.ob>b:first-child{color:var(--red)}
+.at{background:var(--orgbg);border-color:var(--org)}.at>b:first-child{color:var(--org)}
+.rt{background:var(--blbg);border-color:var(--blue2)}.rt>b:first-child{color:var(--blue2)}
+details.plus{border:1px dashed var(--line);border-radius:10px;padding:10px 16px;margin:12px 0}
+details.plus summary{cursor:pointer;font-weight:600;color:var(--blue2);min-height:28px}
+details.hint{border:1px dashed var(--sun);border-radius:10px;padding:8px 16px;margin:10px 0;background:light-dark(#fffaf0,#2a2414)}
+details.hint summary{cursor:pointer;font-weight:600;color:var(--org);min-height:28px}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.chk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.chk label{font-weight:600}
+input.v{font:16px "Source Sans 3";padding:9px 12px;border:1px solid var(--line);border-radius:8px;width:150px;min-height:44px;background:var(--bg);color:var(--ink)}
+button{font:600 16px "Source Sans 3",sans-serif;cursor:pointer;border-radius:8px;min-height:44px;padding:8px 14px;border:1px solid var(--blue2);background:var(--card);color:var(--blue2)}
+button.go{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f2a541;outline-offset:2px}
+.fb{flex-basis:100%;font-size:16px;border-radius:8px;padding:0}
+.fb.ok{color:var(--grn);background:var(--grnbg);padding:8px 12px}
+.fb.ko{color:var(--red);background:var(--redbg);padding:8px 12px}
+.qcm{margin:10px 0}.qcm .opts{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.qcm .opts button{text-align:left;color:var(--ink);border-color:var(--line);font-weight:400}
+.qcm .opts button.good{border-color:var(--grn);background:var(--grnbg)}
+.qcm .opts button.bad{border-color:var(--red);background:var(--redbg)}
+.qcm p.qq{margin:0;font-weight:600}
+select{font:16px "Source Sans 3";min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+select.good{border-color:var(--grn);background:var(--grnbg)}select.bad{border-color:var(--red);background:var(--redbg)}
+table.t{border-collapse:collapse;margin:10px 0;width:100%}
+table.t th,table.t td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+table.t th{background:var(--gry)}
+table.t td.why{font-size:15px;color:var(--mute)}
+.ord{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:10px 0}
+@media(max-width:620px){.ord{grid-template-columns:minmax(0,1fr)}}
+.ord .col{border:1px dashed var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:80px}
+.ord .col>small{color:var(--mute)}
+.ord button{text-align:left;color:var(--ink);border-color:var(--line);font-weight:400}
+.ord .ans button{border-color:var(--blue2)}
+.ord .ans button.good{border-color:var(--grn);background:var(--grnbg)}.ord .ans button.bad{border-color:var(--red);background:var(--redbg)}
+.fig{margin:12px 0}
+.fig svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.fig svg text{fill:var(--ink);font:15px "Source Sans 3",sans-serif}
+.fig svg .lt{font:italic 700 17px "Source Sans 3",serif}
+.fig figcaption{font-size:14px;color:var(--mute);margin-top:4px}
+.rng{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.rng input[type=range]{flex:1 1 220px;min-height:44px;accent-color:#0e4d64}
+.end{max-width:900px;margin:30px auto;background:var(--blue);color:#fff;border-radius:14px;padding:clamp(20px,3vw,32px)}
+.end h2{font-size:clamp(22px,3vw,28px)}.end ul{margin:12px 0 0;padding-left:1.2em}.end li{margin:6px 0}
+.reset{max-width:900px;margin:0 auto;padding:0 max(5vw,16px);text-align:right}
+.reset button{font-size:14px;min-height:36px}
+</style>
+</head>
+<body>
+<style>
+.anim{background:var(--gry);border-radius:12px;padding:10px;margin:12px 0}
+.anim svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.anim svg text{fill:var(--ink);font:14px "Source Sans 3",sans-serif}
+.bench{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:center}
+.bench>div{width:100%}.bench>div:last-child{max-width:300px}
+.ctlrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}
+.ctlrow input[type=range]{flex:1 1 240px;min-height:40px;accent-color:#0e4d64}
+.ctlrow label{min-width:13em;font-weight:600}
+.status{font-weight:600;padding:6px 10px;border-radius:8px;margin:6px 0}
+.status.ok{background:var(--grnbg);color:var(--grn)}.status.ko{background:var(--orgbg);color:var(--org)}
+table.mt{border-collapse:collapse;width:100%;margin:10px 0;text-align:center;font-size:16px}
+table.mt th,table.mt td{border:1px solid var(--line);padding:6px}
+table.mt th{background:var(--gry)}
+table.mt input{width:74px;min-height:38px;text-align:center;font:16px "Source Sans 3";border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+table.mt input.good{border-color:var(--grn);background:var(--grnbg)}table.mt input.bad{border-color:var(--red);background:var(--redbg)}
+table.mt button{min-height:36px;padding:4px 10px;font-size:14px}
+.selq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.selq b{min-width:12em}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kick">Seconde · Physique-chimie · PH3 – TP9</p>
+    <h1>Correction interactive : projeter une image sur un écran</h1>
+    <p>Refais le TP sur un banc optique virtuel : déplace l'objet, la lentille et l'écran, fais la mise au point, mesure, puis vérifie tes réponses question par question.</p>
+    <div class="reflex">
+      <div><b>Image réelle</b><span>Elle se forme sur un écran : on la voit nette pour une seule position de l'écran.</span></div>
+      <div><b>Mesurer depuis $O$</b><span>$OA$ et $OA'$ se mesurent depuis le centre de la lentille, pas depuis le bord du banc.</span></div>
+      <div><b>Grandissement</b><span>$|\gamma| = \dfrac{A'B'}{AB} = \dfrac{OA'}{OA}$ (sans unité).</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="qn"><div class="in" id="nav"></div></nav>
+
+<main id="contenu">
+
+<!-- ========== a ========== -->
+<section class="q" id="qa" data-t="III.a">
+<h3><span class="n">III.a</span>L'image attendue avec un vidéoprojecteur</h3>
+<div class="grp">
+<p class="qq" style="font-weight:600;margin:0">Pour chaque caractéristique, choisis la bonne réponse :</p>
+<div class="selq"><b>Nature de l'image :</b><select data-a="réelle" aria-label="Nature"><option value="">?</option><option>réelle</option><option>virtuelle</option></select></div>
+<div class="selq"><b>Sens de l'image :</b><select data-a="à l'endroit sur l'écran" aria-label="Sens"><option value="">?</option><option>à l'endroit sur l'écran</option><option>renversée</option></select></div>
+<div class="selq"><b>Taille :</b><select data-a="agrandie" aria-label="Taille"><option value="">?</option><option>agrandie</option><option>réduite</option></select></div>
+<div class="chk"><button class="go" data-selchk>Vérifier</button><span class="fb" data-ok="Oui : l'image doit être <b>réelle</b> (on la projette sur un écran), <b>à l'endroit sur l'écran</b> et <b>agrandie</b>." data-ko="Pas encore. Pense à ce que tu vois au cinéma ou en classe : une image sur un écran, lisible et beaucoup plus grande que l'objet."></span></div>
+</div>
+</section>
+
+<!-- ========== b-c banc ========== -->
+<section class="q" id="qb" data-t="III.b-c">
+<h3><span class="n">III.b-c</span>Le banc optique virtuel : mise au point et mesures</h3>
+<div class="call rt"><b>Le montage</b>La source éclaire l'objet $AB$ (une petite maison de hauteur $AB = 1{,}0\ \text{cm}$, avec sa cheminée à droite), placé à l'abscisse $0$ du banc. La lentille a une distance focale $f' = 13\ \text{cm}$. On règle la distance $OA$ en déplaçant la lentille, puis on déplace l'écran jusqu'à obtenir une image <b>nette</b> : c'est la mise au point.</div>
+<div class="anim">
+<div class="bench">
+<div><svg id="bench" viewBox="0 0 800 230" role="img" aria-label="Banc optique avec objet, lentille et écran"></svg></div>
+<div><svg id="screen" viewBox="0 0 240 230" role="img" aria-label="Ce que l'on voit sur l'écran"></svg></div>
+</div>
+<div class="ctlrow"><label for="lr">Lentille : position <span id="lv"></span></label><input type="range" id="lr" min="5" max="70" step="0.25" value="52"></div>
+<div class="ctlrow"><label for="sr">Écran : position <span id="sv"></span></label><input type="range" id="sr" min="10" max="120" step="0.25" value="90"></div>
+<p id="bstat" class="status"></p>
+<div class="ctlrow"><span style="font-size:15px">📏 <b>Règle graduée</b> : fais-la glisser sur la vue de l'écran, place son zéro au bas de l'image nette et lis la hauteur $A'B'$.</span><button id="rulraz">Replacer la règle</button></div>
+<p style="font-size:15px;color:var(--mute);margin:4px 0">Sur la vue de l'écran, sous le banc, un petit carreau vaut $1\ \text{mm}$. Les positions sont lues sur la règle du banc : $OA$ = position de la lentille − position de l'objet ; $OA'$ = position de l'écran − position de la lentille.</p>
+</div>
+<div class="call ob"><b>Mesurer correctement</b>On fait d'abord la mise au point (image la plus nette possible), <b>puis</b> on mesure. Les distances $OA$ et $OA'$ se calculent à partir des positions lues sur la règle du banc. Toutes les mesures sont en $\text{cm}$.</div>
+<div class="step"><h4>Compléter le tableau</h4>
+<p>Pour chaque ligne, clique sur « Placer », fais la mise au point avec l'écran, puis complète la ligne et vérifie.</p>
+<div class="scroll"><table class="mt" id="tab"></table></div>
+<div class="chk"><button class="go" id="tabchk">Vérifier le tableau</button><span class="fb" id="tabfb"></span></div>
+</div>
+</section>
+
+<!-- ========== d ========== -->
+<section class="q" id="qd" data-t="III.d">
+<h3><span class="n">III.d</span>Le sens de l'image</h3>
+<div class="qcm" data-good="1"><p class="qq">Regarde la maison sur l'écran. Par rapport à l'objet, l'image $A'B'$ est :</p><div class="opts">
+<button data-fb="Non : regarde bien la maison sur l'écran : son toit est en bas et sa cheminée est passée à gauche.">à l'endroit.</button>
+<button data-fb="Oui : l'image réelle donnée par une lentille convergente est <b>renversée</b> (haut ↔ bas et gauche ↔ droite).">renversée.</button>
+<button data-fb="Non : cela dépend de la position de l'objet pour la taille, mais pas pour le sens. L'image réelle est toujours renversée.">à l'endroit ou renversée selon la position de l'objet.</button>
+</div><span class="fb"></span></div>
+</section>
+
+<!-- ========== e-f ========== -->
+<section class="q" id="qe" data-t="III.e-f">
+<h3><span class="n">III.e-f</span>Objet au-delà de $F$, objet entre $O$ et $F$</h3>
+<p>Sur le banc, place la lentille à moins de $13\ \text{cm}$ de l'objet (l'objet est alors entre le foyer objet $F$ et le centre optique $O$), puis déplace l'écran sur toute la longueur du banc.</p>
+<div class="ctlrow"><button id="gofe">Placer l'objet à $OA = 8\ \text{cm}$ (entre $O$ et $F$)</button></div>
+<div class="qcm" data-good="0"><p class="qq">e. Objet au-delà du foyer objet ($OA > OF$) : peut-on faire la mise au point ?</p><div class="opts">
+<button data-fb="Oui : il existe une position de l'écran où l'image est nette. Elle est réelle.">Oui, on obtient une image nette sur l'écran.</button>
+<button data-fb="Non : toutes les lignes du tableau ont été obtenues avec $OA > f'$, et on a pu faire la mise au point.">Non, l'image reste floue.</button>
+</div><span class="fb"></span></div>
+<div class="qcm" data-good="1"><p class="qq">f. Objet entre $O$ et $F$ ($OA &lt; OF$) : peut-on faire la mise au point ?</p><div class="opts">
+<button data-fb="Non : essaie sur le banc, quelle que soit la position de l'écran, on n'obtient qu'une tache floue.">Oui, en éloignant beaucoup l'écran.</button>
+<button data-fb="Oui : il n'y a pas d'image nette sur l'écran. L'image est <b>virtuelle</b> : on la voit à travers la lentille, comme avec une loupe.">Non, on ne peut obtenir aucune image nette sur l'écran.</button>
+</div><span class="fb"></span></div>
+</section>
+
+<!-- ========== g ========== -->
+<section class="q" id="qg" data-t="III.g">
+<h3><span class="n">III.g</span>Quand on rapproche la lentille de l'objet</h3>
+<p>Utilise le tableau (de la première à la dernière ligne, $OA$ diminue) ou le banc.</p>
+<div class="grp">
+<div class="selq"><b>La distance $OA'$ :</b><select data-a="augmente"><option value="">?</option><option>augmente</option><option>diminue</option><option>ne change pas</option></select></div>
+<div class="selq"><b>La taille $A'B'$ :</b><select data-a="augmente"><option value="">?</option><option>augmente</option><option>diminue</option><option>ne change pas</option></select></div>
+<div class="selq"><b>Le sens de l'image :</b><select data-a="reste renversé"><option value="">?</option><option>reste renversé</option><option>devient à l'endroit</option></select></div>
+<div class="chk"><button class="go" data-selchk>Vérifier</button><span class="fb" data-ok="Oui : quand on diminue $OA$ (objet au-delà de $F$), l'image <b>s'éloigne</b> de la lentille, elle <b>grandit</b> et elle reste <b>renversée</b>." data-ko="Pas encore. Compare la première et la dernière ligne du tableau : $OA'$ passe de $17{,}3$ à $65\ \text{cm}$ et $A'B'$ de $0{,}3$ à $4{,}0\ \text{cm}$."></span></div>
+</div>
+</section>
+
+<!-- ========== h ========== -->
+<section class="q" id="qh" data-t="III.h">
+<h3><span class="n">III.h</span>Quand l'image est-elle plus grande que l'objet ?</h3>
+<div class="anim"><svg id="gam" viewBox="0 0 640 300" role="img" aria-label="Grandissement en fonction de la distance lentille-objet"></svg></div>
+<p style="font-size:15px;color:var(--mute);margin:4px 0">Les points sont ceux du tableau. La zone verte correspond à une image plus grande que l'objet ($|\gamma| > 1$).</p>
+<div class="chk" data-ans="1" data-tol="0.001"><label>L'image est plus grande que l'objet si … $\times f' &lt; OA$ :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : il faut $OA > f'$, sinon il n'y a pas d'image réelle sur l'écran." data-ko="Non. En dessous de $f'$ (objet entre $O$ et $F$), il n'y a plus d'image sur l'écran."></span></div>
+<div class="chk" data-ans="2" data-tol="0.001"><label>$OA &lt;$ … $\times f'$ :</label><input class="v" inputmode="decimal"><button>Vérifier</button><span class="fb" data-ok="Oui : pour $OA = 2 \times f'$, l'image a la même taille que l'objet ($|\gamma| = 1$). En dessous, elle est plus grande. Condition : $1 \times f' &lt; OA &lt; 2 \times f'$." data-ko="Non. Cherche dans le tableau la ligne où $A'B' = AB$ : c'est la limite."></span></div>
+</section>
+
+<!-- ========== IV.a ========== -->
+<section class="q" id="q4a" data-t="IV.a">
+<h3><span class="n">IV.a</span>Que représente le grandissement ?</h3>
+<div class="qcm" data-good="2"><p class="qq">Le grandissement $|\gamma| = \dfrac{A'B'}{AB}$ :</p><div class="opts">
+<button data-fb="Non : $|\gamma|$ est un rapport de deux longueurs, il n'a pas d'unité.">est la taille de l'image, en $\text{cm}$.</button>
+<button data-fb="Non : il ne donne pas de distance, mais un rapport de tailles.">est la distance entre la lentille et l'image.</button>
+<button data-fb="Oui : c'est le rapport entre la taille de l'image et la taille de l'objet. Si $|\gamma| > 1$, l'image est plus grande que l'objet ; si $|\gamma| &lt; 1$, elle est plus petite.">indique combien de fois l'image est plus grande (ou plus petite) que l'objet.</button>
+</div><span class="fb"></span></div>
+</section>
+
+<!-- ========== IV.b ========== -->
+<section class="q" id="q4b" data-t="IV.b">
+<h3><span class="n">IV.b</span>Construction graphique et théorème de Thalès</h3>
+<div class="call rt"><b>La configuration de Thalès</b>Le rayon issu de $B$ qui passe par $O$ n'est pas dévié et arrive en $B'$. Les droites $(AA')$ et $(BB')$ sont sécantes en $O$, et les droites $(AB)$ et $(A'B')$ sont parallèles (toutes deux perpendiculaires à l'axe) : c'est une configuration « papillon ».</div>
+<div class="anim"><svg id="thal" viewBox="0 0 800 300" role="img" aria-label="Configuration de Thalès formée par l'objet, la lentille et l'image"></svg>
+<div class="ctlrow"><label for="tr">Distance $OA$ : <span id="tv"></span></label><input type="range" id="tr" min="15" max="60" step="0.5" value="32"></div>
+<p id="tval" style="margin:4px 0"></p></div>
+<div class="qcm" data-good="1"><p class="qq">D'après le théorème de Thalès :</p><div class="opts">
+<button data-fb="Non : les rapports doivent comparer les longueurs du « petit » triangle à celles du « grand » dans le même ordre. Ici, on mélange image et objet.">$\dfrac{A'B'}{AB} = \dfrac{OA}{OA'}$</button>
+<button data-fb="Oui : $\dfrac{A'B'}{AB} = \dfrac{OA'}{OA}$, avec des longueurs côté image au numérateur et côté objet au dénominateur.">$\dfrac{A'B'}{AB} = \dfrac{OA'}{OA}$</button>
+<button data-fb="Non : on compare des longueurs entre elles, pas des sommes.">$A'B' + AB = OA' + OA$</button>
+</div><span class="fb"></span></div>
+</section>
+
+<!-- ========== IV.c ========== -->
+<section class="q" id="q4c" data-t="IV.c">
+<h3><span class="n">IV.c</span>Pourquoi $\dfrac{OA'}{OA}$ est-il plus précis ?</h3>
+<div class="qcm" data-good="0"><p class="qq">Calculer $|\gamma|$ avec $\dfrac{OA'}{OA}$ plutôt qu'avec $\dfrac{A'B'}{AB}$ est plus précis car :</p><div class="opts">
+<button data-fb="Oui : une image de $0{,}3\ \text{cm}$ sur l'écran est difficile à mesurer précisément (et un peu floue sur les bords). Les distances $OA$ et $OA'$, de plusieurs dizaines de centimètres, se lisent facilement sur la règle du banc : l'erreur relative est bien plus faible.">la taille de l'image est petite et difficile à mesurer, alors que $OA$ et $OA'$ sont grandes et se lisent facilement sur le banc.</button>
+<button data-fb="Non : les deux formules donnent la même valeur en théorie. C'est la précision des mesures qui change.">la formule $\dfrac{OA'}{OA}$ donne un résultat différent, plus juste.</button>
+<button data-fb="Non : la lentille n'est pas la source d'erreur visée ici. Compare plutôt la taille des longueurs à mesurer.">la lentille déforme l'image.</button>
+</div><span class="fb"></span></div>
+</section>
+
+<!-- ========== V ========== -->
+<section class="q" id="q5" data-t="Conclusion">
+<h3><span class="n">V</span>Conclusion : régler le vidéoprojecteur</h3>
+<div class="grp">
+<div class="selq"><b>La photo doit être placée dans le projecteur :</b><select data-a="à l'envers"><option value="">?</option><option>à l'envers</option><option>à l'endroit</option></select></div>
+<div class="selq"><b>Distance photo-lentille :</b><select data-a="entre f' et 2f'"><option value="">?</option><option>inférieure à f'</option><option>entre f' et 2f'</option><option>supérieure à 2f'</option></select></div>
+<div class="chk"><button class="go" data-selchk>Vérifier</button><span class="fb" data-ok="Oui. L'image donnée par la lentille est renversée : pour qu'elle apparaisse <b>à l'endroit</b> sur l'écran, il faut placer la photo <b>à l'envers</b> dans le projecteur. Pour qu'elle soit <b>agrandie</b>, la photo doit être à une distance de la lentille comprise entre $f'$ et $2 \times f'$." data-ko="Pas encore. Utilise les réponses des questions III.d (sens de l'image) et III.h (condition pour une image agrandie)."></span></div>
+</div>
+</section>
+
+<section class="end" id="fin">
+<h2>À retenir</h2>
+<ul>
+<li>Un objet placé au-delà du foyer objet $F$ donne une image <b>réelle</b> et <b>renversée</b>, que l'on peut observer nette sur un écran (mise au point).</li>
+<li>Un objet placé entre $O$ et $F$ ne donne pas d'image sur l'écran : l'image est virtuelle (loupe).</li>
+<li>Quand l'objet se rapproche de $F$, l'image s'éloigne de la lentille et grandit.</li>
+<li>Image plus grande que l'objet si $f' &lt; OA &lt; 2 \times f'$ ; même taille pour $OA = 2 \times f'$.</li>
+<li>Grandissement : $|\gamma| = \dfrac{A'B'}{AB} = \dfrac{OA'}{OA}$ (théorème de Thalès), sans unité.</li>
+<li>Vidéoprojecteur : photo placée à l'envers, entre $f'$ et $2 \times f'$ de la lentille.</li>
+</ul>
+</section>
+<div class="reset"><button id="raz">Effacer ma progression</button></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const tex=el=>{try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+const setFb=(fb,ok,msg)=>{fb.className='fb '+(ok?'ok':'ko');fb.innerHTML=msg;tex(fb)};
+const KEY='tp9-projection';let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const fr=(x,d=1)=>x.toFixed(d).replace('.',',');
+const F=13,BLU='#2a7bd5',RED='#d64545',LIGHT='#f2c14e';
+const lr=$('#lr'),sr=$('#sr');
+
+/* ---------- banc optique ---------- */
+const BX=x=>40+x*6,BY=y=>110-y*12;
+let RULER=`<rect x="20" y="182" width="760" height="22" rx="4" fill="#3a4750"/>`;
+for(let x=0;x<=120;x++){const px=BX(x),h=x%10?(x%5?5:9):14;RULER+=`<line x1="${px}" y1="182" x2="${px}" y2="${182+h}" stroke="#e8eef2" stroke-width="1"/>`+(x%10?'':`<text x="${px}" y="222" text-anchor="middle" style="font-size:12px">${x}</text>`)}
+RULER+=`<text x="784" y="222" text-anchor="end" style="font-size:12px">cm</text>`;
+/* maison de hauteur 1 (unité = AB), toit en haut, cheminée à droite */
+const HOUSE=`<path d="M0.17 -0.22V-0.42H0.27V-0.12Z" fill="#8a5a44"/><path d="M-0.32 -0.06H0.32V0.5H-0.32Z" fill="#f4d58d"/><path d="M-0.42 -0.04L0 -0.5L0.42 -0.04Z" fill="#c0392b"/><path d="M-0.2 0.5V0.2H-0.05V0.5Z" fill="#6b4f3a"/><path d="M0.07 0.08H0.22V0.22H0.07Z" fill="#7fc8f8"/>`;
+function bench(){const L=+lr.value,S=Math.max(+sr.value,L+1);if(+sr.value<L+1)sr.value=S;
+ const real=L>F,xi=real?L+F*L/(L-F):null,g=real?-(xi-L)/L:null;
+ let s=RULER+`<line x1="20" y1="${BY(0)}" x2="780" y2="${BY(0)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
+ /* source + objet */
+ s+=`<rect x="${BX(-3)-10}" y="${BY(1.6)}" width="24" height="38" rx="4" fill="#2b3338"/><text x="${BX(-3)}" y="${BY(1.6)-6}" text-anchor="middle" style="font-size:12px">source</text>`;
+ s+=`<rect x="${BX(0)-2}" y="${BY(2.2)}" width="4" height="53" fill="#c8d1d6"/><line x1="${BX(0)}" y1="${BY(0)}" x2="${BX(0)}" y2="${BY(1)}" stroke="${BLU}" stroke-width="4"/><text x="${BX(0)+6}" y="${BY(1)-2}" style="font-weight:700;fill:${BLU}">B</text><text x="${BX(0)+6}" y="${BY(0)+16}" style="font-weight:700;fill:${BLU}">A</text>`;
+ /* cône de lumière issu de B */
+ const ap=2;let cone=`M${BX(0)} ${BY(1)}L${BX(L)} ${BY(ap)}L${BX(L)} ${BY(-ap)}Z`;
+ if(real){const ty=x=>ap+(g-ap)*(x-L)/(xi-L),by=x=>-ap+(g+ap)*(x-L)/(xi-L);cone+=`M${BX(L)} ${BY(ap)}L${BX(S)} ${BY(ty(S))}L${BX(S)} ${BY(by(S))}L${BX(L)} ${BY(-ap)}Z`}
+ else{const k=(S-L)/Math.max(L,1);cone+=`M${BX(L)} ${BY(ap)}L${BX(S)} ${BY(ap+(ap-1)*k+1.2*k)}L${BX(S)} ${BY(-ap-(ap+1)*k)}L${BX(L)} ${BY(-ap)}Z`}
+ s+=`<path d="${cone}" fill="${LIGHT}" opacity=".35"/>`;
+ /* lentille */
+ s+=`<ellipse cx="${BX(L)}" cy="${BY(0)}" rx="6" ry="${12*ap+4}" fill="#9fd3ea" stroke="#0e4d64" stroke-width="2" opacity=".9"/><text x="${BX(L)}" y="${BY(ap)-14}" text-anchor="middle" style="font-weight:700">O</text>`;
+ s+=`<line x1="${BX(L)}" y1="${BY(-ap)+6}" x2="${BX(L)}" y2="182" stroke="#3a4750" stroke-width="3"/>`;
+ /* foyers */
+ for(const[x,l]of[[L-F,'F'],[L+F,'F’']])if(x>=0&&x<=120)s+=`<line x1="${BX(x)}" y1="${BY(0)-5}" x2="${BX(x)}" y2="${BY(0)+5}" stroke="var(--ink)" stroke-width="2"/><text x="${BX(x)}" y="${BY(0)+20}" text-anchor="middle" style="font-size:13px;font-weight:700">${l}</text>`;
+ /* écran */
+ s+=`<rect x="${BX(S)-3}" y="${BY(5)}" width="6" height="120" fill="#eef1f3" stroke="#8a949b"/><line x1="${BX(S)}" y1="${BY(-5)}" x2="${BX(S)}" y2="182" stroke="#3a4750" stroke-width="3"/><text x="${BX(S)}" y="${BY(5)-6}" text-anchor="middle" style="font-size:13px">écran</text>`;
+ if(real&&Math.abs(S-xi)<0.4)s+=`<line x1="${BX(S)}" y1="${BY(0)}" x2="${BX(S)}" y2="${BY(g)}" stroke="${RED}" stroke-width="4"/><text x="${BX(S)+8}" y="${BY(g)+(g<0?14:0)}" style="font-weight:700;fill:${RED}">B’</text>`;
+ $('#bench').innerHTML=s;
+ $('#lv').textContent=fr(L,2)+' cm';$('#sv').textContent=fr(S,2)+' cm';
+ /* vue de l'écran */
+ const K=40;let v=`<defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur id="blv" stdDeviation="0"/></filter><pattern id="mm" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="var(--line)" stroke-width=".5"/></pattern><pattern id="cmg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="var(--mute)" stroke-width=".8"/></pattern></defs>`;
+ v+=`<rect width="240" height="230" fill="#fbfbf7"/><rect width="240" height="230" fill="url(#mm)"/><rect width="240" height="230" fill="url(#cmg)"/>`;
+ let blur=0,st;
+ if(!real){blur=26;v+=`<circle cx="120" cy="115" r="70" fill="${LIGHT}" opacity=".55" filter="url(#bl)"/>`;st=['ko','Objet entre $O$ et $F$ : quelle que soit la position de l\'écran, on n\'obtient qu\'une tache lumineuse floue. Pas d\'image réelle !']}
+ else if(xi>120){blur=24;v+=`<circle cx="120" cy="115" r="60" fill="${LIGHT}" opacity=".5" filter="url(#bl)"/>`;st=['ko',`L'image nette se formerait à ${fr(xi,1)} cm, au-delà du bout du banc : éloigne la lentille de l'objet.`]}
+ else{const d=4*Math.abs(S-xi)/(xi-L);blur=Math.min(30,d*K/2.2);const h=Math.abs(g);
+  v+=`<g filter="url(#bl)"><g transform="translate(120 115) scale(${h*K}) rotate(180)">${HOUSE}</g></g>`;
+  st=Math.abs(S-xi)<0.4?['ok',`Image nette ✔ (maison renversée). Mesure maintenant $OA$, $OA'$ et $A'B'$.`]:['ko',`Image floue : déplace l'écran pour faire la mise au point.`]}
+ v+=`<text x="6" y="16" style="font-size:12px;fill:var(--mute)">vue de l'écran (1 carreau = 1 mm)</text>`;
+ v+=ruler();
+ $('#screen').innerHTML=v;$('#blv').setAttribute('stdDeviation',blur.toFixed(2));
+ const b=$('#bstat');b.className='status '+st[0];b.innerHTML=st[1];tex(b);}
+/* règle verticale graduée, déplaçable sur l'écran (40 px = 1 cm, 4 px = 1 mm) */
+let RX=24,RY=222;
+function ruler(){let t='';for(let i=0;i<=52;i++){const y=-i*4,l=i%10===0?14:(i%5===0?10:6);t+=`<line x1="0" y1="${y}" x2="${l}" y2="${y}" stroke="#1b2328" stroke-width="${i%10===0?1.4:0.8}"/>`+(i%10===0?`<text x="16" y="${y+4}" style="font-size:11px;fill:#1b2328">${i/10}</text>`:'')}
+ return `<g id="rul" transform="translate(${RX} ${RY})" style="cursor:grab"><rect x="-2" y="-212" width="34" height="216" rx="3" fill="#fff8d6" fill-opacity=".85" stroke="#b58b00"/>${t}<text x="30" y="-200" text-anchor="end" style="font-size:10px;fill:#7a5c00">cm</text></g>`}
+{const sv=$('#screen');let drag=null;
+ const pt=e=>{const q=sv.createSVGPoint();q.x=e.clientX;q.y=e.clientY;return q.matrixTransform(sv.getScreenCTM().inverse())};
+ sv.style.touchAction='none';
+ sv.addEventListener('pointerdown',e=>{if(!e.target.closest('#rul'))return;const p=pt(e);drag={dx:p.x-RX,dy:p.y-RY};sv.setPointerCapture(e.pointerId);e.preventDefault()});
+ sv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);RX=Math.max(0,Math.min(206,p.x-drag.dx));RY=Math.max(40,Math.min(228,p.y-drag.dy));const g=$('#rul');if(g)g.setAttribute('transform',`translate(${RX} ${RY})`)});
+ sv.addEventListener('pointerup',()=>{drag=null});}
+$('#rulraz').onclick=()=>{RX=24;RY=222;bench()};
+lr.oninput=bench;sr.oninput=bench;
+$('#gofe').onclick=()=>{lr.value=8;sr.value=60;bench();$('#qb').scrollIntoView({behavior:'smooth'})};
+
+/* ---------- tableau ---------- */
+const KS=[4,3,2,1.75,1.5,1.25];
+const lab=k=>String(k).replace('.',',');
+$('#tab').innerHTML=`<tr><th></th><th>$OA$ (cm)</th><th>$OA'$ (cm)</th><th>$AB$ (cm)</th><th>$A'B'$ (cm)</th><th>$\\dfrac{A'B'}{AB}$</th><th></th></tr>`+
+ KS.map((k,i)=>`<tr><td>$${lab(k)} \\times f'$</td><td><input data-k="${i}" data-c="oa"></td><td><input data-k="${i}" data-c="oap"></td><td>$1{,}0$</td><td><input data-k="${i}" data-c="ab"></td><td><input data-k="${i}" data-c="g"></td><td><button data-place="${k}">Placer</button></td></tr>`).join('');
+$$('[data-place]').forEach(b=>b.onclick=()=>{lr.value=+b.dataset.place*F;sr.value=Math.min(120,+lr.value+F+2);bench();$('#bench').scrollIntoView({behavior:'smooth',block:'center'})});
+const num=t=>{t=String(t).trim().replace(/\s/g,'').replace(/,/g,'.').replace(/cm$/,'');return t===''?NaN:Number(t)};
+$('#tabchk').onclick=()=>{let ok=true,errs=new Set();
+ $$('#tab input').forEach(i=>{const k=KS[+i.dataset.k],oa=k*F,oap=F*k/(k-1),gg=1/(k-1),v=num(i.value);let exp,tol;
+  if(i.dataset.c==='oa'){exp=oa;tol=0.3}else if(i.dataset.c==='oap'){exp=oap;tol=Math.max(0.6,0.04*oap)}else{exp=gg;tol=Math.max(0.1,0.1*gg)}
+  const r=Math.abs(v-exp)<=tol;i.className=r?'good':'bad';if(!r){ok=false;errs.add(i.dataset.c)}});
+ const W={oa:'$OA$ : multiplie le coefficient par $f\' = 13\\ \\text{cm}$ (ex. $4 \\times 13 = 52\\ \\text{cm}$).',oap:'$OA\'$ : fais la mise au point puis calcule position de l\'écran − position de la lentille.',ab:'$A\'B\'$ : mesure la hauteur de la maison nette (du bas des murs au sommet du toit) sur la vue de l\'écran (1 carreau = 1 mm).',g:'$\\dfrac{A\'B\'}{AB}$ : divise la taille de l\'image par $1{,}0\\ \\text{cm}$.'};
+ setFb($('#tabfb'),ok,ok?'Bravo, le tableau est juste ! Valeurs attendues : $OA\'$ = 17,3 ; 19,5 ; 26 ; 30,3 ; 39 ; 65 cm et $A\'B\'$ = 0,3 ; 0,5 ; 1,0 ; 1,3 ; 2,0 ; 4,0 cm.':'Les cases rouges sont à revoir :<br>'+[...errs].map(c=>'• '+W[c]).join('<br>'));
+ if(ok)markDone($('#tab').closest('.step'))};
+
+/* ---------- graphique du grandissement ---------- */
+{const X=k=>60+(k-0.5)/4.7*560,Y=v=>260-v/6*230;let s=`<rect x="${X(1)}" y="${Y(6)}" width="${X(2)-X(1)}" height="${Y(1)-Y(6)}" fill="var(--grnbg)"/>`;
+ for(let k=1;k<=5;k++)s+=`<line x1="${X(k)}" y1="${Y(0)}" x2="${X(k)}" y2="${Y(6)}" stroke="var(--line)"/><text x="${X(k)}" y="${Y(0)+18}" text-anchor="middle">${k} × f’</text>`;
+ for(let v=0;v<=6;v++)s+=`<line x1="${X(0.5)}" y1="${Y(v)}" x2="${X(5.2)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${X(0.5)-6}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+ s+=`<text x="${X(0.5)}" y="${Y(6)-8}">|γ| = A’B’/AB</text><text x="${X(5.2)}" y="${Y(0)+36}" text-anchor="end">OA</text>`;
+ s+=`<line x1="${X(0.5)}" y1="${Y(1)}" x2="${X(5.2)}" y2="${Y(1)}" stroke="${RED}" stroke-width="2" stroke-dasharray="6 4"/><text x="${X(5.2)}" y="${Y(1)-6}" text-anchor="end" style="fill:${RED}">|γ| = 1 (même taille)</text>`;
+ s+=`<rect x="${X(0.5)}" y="${Y(6)}" width="${X(1)-X(0.5)}" height="${Y(0)-Y(6)}" fill="var(--gry)"/><text x="${(X(0.5)+X(1))/2}" y="${Y(3)}" text-anchor="middle" style="font-size:13px;fill:var(--mute)">pas d'image</text><text x="${(X(0.5)+X(1))/2}" y="${Y(3)+16}" text-anchor="middle" style="font-size:13px;fill:var(--mute)">sur l'écran</text>`;
+ let p=[];for(let i=0;i<=200;i++){const k=1.17+i/200*(5.2-1.17);p.push(X(k).toFixed(1)+','+Y(1/(k-1)).toFixed(1))}
+ s+=`<polyline points="${p.join(' ')}" fill="none" stroke="${BLU}" stroke-width="2.5"/>`+KS.map(k=>`<circle cx="${X(k)}" cy="${Y(1/(k-1))}" r="5" fill="${BLU}"/>`).join('');
+ s+=`<text x="${(X(1)+X(2))/2}" y="${Y(5.5)}" text-anchor="middle" style="fill:var(--grn);font-weight:700">image agrandie</text>`;
+ $('#gam').innerHTML=s;}
+
+/* ---------- Thalès ---------- */
+{const r=$('#tr'),AB=3;const draw=()=>{const oa=+r.value,oap=F*oa/(oa-F),apb=AB*oap/oa,O=440,X=x=>O+x*5,Y=y=>150-y*20;
+ let s=`<line x1="10" y1="150" x2="790" y2="150" stroke="var(--ink)"/>`;
+ s+=`<path d="M${X(-oa)} 150L${X(-oa)} ${Y(AB)}L${X(0)} 150Z" fill="${BLU}" opacity=".22"/><path d="M${X(oap)} 150L${X(oap)} ${Y(-apb)}L${X(0)} 150Z" fill="${RED}" opacity=".22"/>`;
+ s+=`<line x1="${X(-oa)}" y1="${Y(AB)}" x2="${X(oap)}" y2="${Y(-apb)}" stroke="#1e9e5a" stroke-width="2.5"/>`;
+ s+=`<line x1="${X(0)}" y1="20" x2="${X(0)}" y2="280" stroke="var(--ink)" stroke-width="2.5"/><text x="${X(0)+6}" y="168" style="font-weight:700">O</text>`;
+ s+=`<line x1="${X(-oa)}" y1="150" x2="${X(-oa)}" y2="${Y(AB)}" stroke="${BLU}" stroke-width="4"/><text x="${X(-oa)-14}" y="168" style="font-weight:700;fill:${BLU}">A</text><text x="${X(-oa)-14}" y="${Y(AB)}" style="font-weight:700;fill:${BLU}">B</text>`;
+ s+=`<line x1="${X(oap)}" y1="150" x2="${X(oap)}" y2="${Y(-apb)}" stroke="${RED}" stroke-width="4"/><text x="${X(oap)+6}" y="144" style="font-weight:700;fill:${RED}">A’</text><text x="${X(oap)+6}" y="${Y(-apb)+14}" style="font-weight:700;fill:${RED}">B’</text>`;
+ s+=`<text x="${(X(-oa)+X(0))/2}" y="140" text-anchor="middle" style="fill:${BLU}">OA</text><text x="${(X(oap)+X(0))/2}" y="140" text-anchor="middle" style="fill:${RED}">OA’</text>`;
+ s+=`<text x="12" y="292" style="font-size:12px;fill:var(--mute)">f’ = 13 cm ; AB = 3,0 cm sur cette figure</text>`;
+ $('#thal').innerHTML=s;$('#tv').textContent=fr(oa,1)+' cm';
+ $('#tval').innerHTML=`$OA = ${fr(oa,1).replace(',','{,}')}\\ \\text{cm}$, $OA' = ${fr(oap,1).replace(',','{,}')}\\ \\text{cm}$, $AB = 3{,}0\\ \\text{cm}$, $A'B' = ${fr(apb,2).replace(',','{,}')}\\ \\text{cm}$ : $\\dfrac{A'B'}{AB} = ${fr(apb/AB,2).replace(',','{,}')}$ et $\\dfrac{OA'}{OA} = ${fr(oap/oa,2).replace(',','{,}')}$. Les deux rapports sont <b>égaux</b>.`;tex($('#tval'))};
+ r.oninput=draw;draw();}
+
+/* ---------- progression et vérifications ---------- */
+const secs=$$('section.q[data-t]');
+function refresh(){$('#nav').innerHTML=secs.map(s=>{const w=$$('[data-w]',s),ok=w.length&&w.every(e=>store[e.dataset.w]);return `<a href="#${s.id}" class="${ok?'ok':''}">${s.dataset.t}${ok?' ✓':''}</a>`}).join('')+'<a href="#fin">À retenir</a>'}
+function markDone(el){const w=el.closest('[data-w]')||el;if(w.dataset.w){store[w.dataset.w]=1;save();refresh()}}
+let wid=0;$$('.chk[data-ans],.qcm,.grp,#qb .step').forEach(e=>e.dataset.w='w'+(wid++));
+$$('.chk[data-ans]').forEach(c=>{const i=$('input',c),b=$('button',c),fb=$('.fb',c);
+ const go=()=>{const v=num(i.value),a=+c.dataset.ans,ok=Math.abs(v-a)<=Math.max(1e-9,Math.abs(a)*(+c.dataset.tol));
+  setFb(fb,ok,ok?fb.dataset.ok:(isNaN(v)?'Écris un nombre.':fb.dataset.ko));if(ok)markDone(c)};
+ b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}});
+$$('.qcm[data-good]').forEach(q=>{const bs=$$('.opts>button',q),fb=q.querySelector(':scope>.fb');
+ bs.forEach((b,i)=>b.onclick=()=>{const ok=i===+q.dataset.good;bs.forEach(x=>x.classList.remove('good','bad'));b.classList.add(ok?'good':'bad');setFb(fb,ok,b.dataset.fb);if(ok)markDone(q)})});
+$$('[data-selchk]').forEach(b=>b.onclick=()=>{const g=b.closest('.grp'),ss=$$('select',g);let ok=true;
+ ss.forEach(s=>{const r=s.value===s.dataset.a;s.className=r?'good':'bad';ok=ok&&r});const fb=$('.fb',b.parentNode);setFb(fb,ok,ok?fb.dataset.ok:fb.dataset.ko);if(ok)markDone(g)});
+$('#raz').onclick=()=>{store={};save();location.reload()};
+refresh();tex(document.body);bench();
+}
+
+</script>
+</body>
+</html>
